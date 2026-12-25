@@ -1,0 +1,9 @@
+# Unused earlier draft files — keep GitHub Pages deploy clean & tiny
+assets/
+js/gl_kitty.js
+js/ornaments.js
+js/sky.js
+js/tree.js
+js/utils.js
+.DS_Store
+Thumbs.db

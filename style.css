@@ -1,0 +1,317 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020204;
+  color: #f4f1f3;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(244, 152, 198, 0.28);
+  color: #ffffff;
+}
+
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020204;
+}
+
+/* Desktop / Landscape: crisp 16:9 cinema stage */
+.stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #020204;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage.dragging {
+  cursor: grabbing;
+}
+
+#gl-canvas,
+#fx-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#gl-canvas { z-index: 1; }
+#fx-canvas { z-index: 2; pointer-events: none; }
+
+/* Left: refined minimalist christmas.py panel */
+.code-panel {
+  position: absolute;
+  left: 2.4%;
+  top: 6.5%;
+  width: 24%;
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: clamp(9.5px, 0.90vw, 13.5px);
+  line-height: 1.72;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
+
+.code-filename {
+  color: #9e99a3;
+  font-size: 0.94em;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.65em;
+}
+
+.code-divider {
+  width: 74%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 240, 248, 0.16), rgba(255, 240, 248, 0.0));
+  margin-bottom: 1.15em;
+}
+
+.code-row {
+  display: flex;
+  align-items: baseline;
+  min-height: 1.72em;
+  white-space: pre;
+}
+
+.code-ln {
+  width: 2.1em;
+  flex-shrink: 0;
+  color: #4f4b54;
+  text-align: right;
+  padding-right: 0.95em;
+  font-size: 0.86em;
+}
+
+.code-text {
+  color: #d4cfd6;
+}
+
+/* Restrained two-tone sakura-pearl syntax palette */
+.tok-comment { color: #68636e; }
+.tok-kw { color: #b7aebc; }
+.tok-cls { color: #f6e7ef; }
+.tok-str { color: #f2a4c8; }
+
+.code-cursor {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.06em;
+  background: #fff5fa;
+  vertical-align: -0.15em;
+  margin-left: 1px;
+  animation: blinkCaret 0.85s steps(2, start) infinite;
+}
+
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.code-status {
+  margin-top: 1.35em;
+  padding-left: 2.4em;
+  font-size: 0.80em;
+  color: #6b6470;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.code-status.ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Right: calligraphic Merry Christmas with soft feathered brush-reveal mask */
+.message-panel {
+  position: absolute;
+  left: 66.5%;
+  top: 17.5%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
+
+.merry-text {
+  --reveal: -12%;
+  font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: clamp(30px, 4.4vw, 72px);
+  line-height: 1.25;
+  color: #fffbf9;
+  white-space: nowrap;
+  padding-right: 0.25em;
+  text-shadow:
+    0 0 10px rgba(255, 236, 228, 0.65),
+    0 0 26px rgba(255, 152, 200, 0.32);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(var(--reveal) - 8%), transparent calc(var(--reveal) + 10%));
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(var(--reveal) - 8%), transparent calc(var(--reveal) + 10%));
+  opacity: 0;
+  animation: candleFoil 5.2s ease-in-out infinite;
+}
+
+@keyframes candleFoil {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(255, 236, 228, 0.60),
+      0 0 24px rgba(255, 152, 200, 0.28);
+  }
+  50% {
+    text-shadow:
+      0 0 14px rgba(255, 240, 222, 0.85),
+      0 0 34px rgba(255, 168, 208, 0.44);
+  }
+}
+
+/* Quiet receding hairline icon dock (unslop: zero neon pill bloat, clear 44px touch targets) */
+.controls {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.26;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.controls:hover,
+.controls:focus-within {
+  opacity: 0.96;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 12, 16, 0.56);
+  color: #d8cfd5;
+  border: 1px solid rgba(255, 240, 248, 0.14);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 240, 248, 0.10);
+  border-color: rgba(255, 200, 228, 0.36);
+  color: #ffffff;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid #f2a4c8;
+  outline-offset: 2px;
+}
+
+.icon-btn[aria-pressed="true"] {
+  background: rgba(242, 164, 200, 0.16);
+  border-color: rgba(242, 164, 200, 0.45);
+  color: #ffe6f2;
+}
+
+/* Icon state toggles */
+#soundBtn .ic-on { display: none; }
+#soundBtn[aria-pressed="true"] .ic-off { display: none; }
+#soundBtn[aria-pressed="true"] .ic-on { display: block; }
+
+#pauseBtn .ic-play { display: none; }
+#pauseBtn[aria-pressed="true"] .ic-pause { display: none; }
+#pauseBtn[aria-pressed="true"] .ic-play { display: block; }
+
+/* Mobile / Portrait responsive layout */
+@media (max-aspect-ratio: 9/10) {
+  .stage {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+
+  .message-panel {
+    left: 50%;
+    top: max(20px, env(safe-area-inset-top, 20px), 3.4%);
+    transform: translateX(-50%);
+    text-align: center;
+  }
+
+  .merry-text {
+    font-size: clamp(32px, 10vw, 56px);
+    padding-right: 0;
+  }
+
+  .code-panel {
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px));
+    left: 3.5%;
+    width: 62%;
+    font-size: clamp(8.5px, 2.2vw, 11px);
+    line-height: 1.42;
+    opacity: 0.78;
+    padding: 4px 6px;
+  }
+
+  .code-filename { margin-bottom: 0.28em; }
+  .code-divider { margin-bottom: 0.42em; }
+  .code-row { min-height: 1.42em; }
+  .code-status {
+    margin-top: 0.6em;
+    padding-left: 0.2em;
+    font-size: 0.85em;
+  }
+
+  .controls {
+    right: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px));
+    opacity: 0.68;
+    gap: 8px;
+  }
+
+  /* 44px accessible touch targets on mobile */
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (hover: none) {
+  .controls {
+    opacity: 0.68;
+  }
+}

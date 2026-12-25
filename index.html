@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Merry Christmas</title>
+  <meta name="description" content="An interactive 3D pink Christmas tree under a starry winter sky.">
+  <meta name="theme-color" content="#020204">
+  <meta property="og:title" content="Merry Christmas">
+  <meta property="og:description" content="Open the crystal gift box under a starry pink winter sky.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage" id="stage" role="application" aria-label="Interactive 3D pink Christmas tree animation. Drag to rotate, click tree to send a wish pulse.">
+      <canvas id="gl-canvas"></canvas>
+      <canvas id="fx-canvas"></canvas>
+
+      <!-- Left: synced christmas.py code panel -->
+      <aside class="code-panel" aria-label="christmas.py">
+        <div class="code-filename">christmas.py</div>
+        <div class="code-divider"></div>
+        <div class="code-lines" id="codeLines"></div>
+        <div class="code-status" id="codeStatus" aria-live="polite"></div>
+      </aside>
+
+      <!-- Right: calligraphic Merry Christmas only -->
+      <section class="message-panel" aria-label="Merry Christmas">
+        <div class="merry-text" id="merryText">Merry Christmas</div>
+      </section>
+
+      <!-- Quiet receding hairline dock (Sound · Pause/Play · Replay) -->
+      <nav class="controls" aria-label="Animation controls">
+        <button type="button" id="soundBtn" class="icon-btn" aria-label="Enable music box sound" aria-pressed="false" title="Music box sound (M)">
+          <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+          <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+
+        <button type="button" id="pauseBtn" class="icon-btn" aria-label="Pause animation" aria-pressed="false" title="Pause / Play (P)">
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+          <svg class="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+        </button>
+
+        <button type="button" id="replayBtn" class="icon-btn" aria-label="Replay animation" title="Replay (R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <polyline points="3 3 3 8 8 8"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/gl_shaders.js"></script>
+  <script src="js/gl_scene.js"></script>
+  <script src="js/fx_overlay.js"></script>
+  <script src="js/script_ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
