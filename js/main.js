@@ -63,12 +63,14 @@
     }
   }
 
+  function syncSoundButton(on) {
+    if (!soundBtn) return;
+    soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', on ? 'Mute background music' : 'Play background music');
+  }
+
   function toggleSound() {
-    const on = ns.audio.toggle();
-    if (soundBtn) {
-      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      soundBtn.setAttribute('aria-label', on ? 'Mute music box sound' : 'Enable music box sound');
-    }
+    ns.audio.toggle();
   }
 
   function resetAnimation() {
@@ -112,6 +114,7 @@
   // Interactive Pointer / Touch: 360° Orbit Drag + Snow-Wind Swirl + Click-to-Wish!
   stage.addEventListener('pointerdown', function (e) {
     if (e.target.closest('.controls')) return;
+    ns.audio.unlockFromGesture();
     dragging = true;
     pointerId = e.pointerId;
     downX = prevX = e.clientX;
@@ -169,6 +172,12 @@
 
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', function (e) {
+    if (!e.target.closest('.controls')) ns.audio.unlockFromGesture();
+  });
+  stage.addEventListener('touchend', function (e) {
+    if (!e.target.closest('.controls')) ns.audio.unlockFromGesture();
+  }, { passive: true });
   stage.addEventListener('pointerleave', function () {
     targetMX = 0;
     targetMY = 0;
@@ -177,9 +186,10 @@
   // Keyboard shortcuts (accessible & unobtrusive)
   window.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'm' || e.key === 'M') { toggleSound(); return; }
+    ns.audio.unlockFromGesture();
     if (e.code === 'Space') { e.preventDefault(); fireWish(); }
     else if (e.key === 'p' || e.key === 'P') setPaused(!paused);
-    else if (e.key === 'm' || e.key === 'M') toggleSound();
     else if (e.key === 'r' || e.key === 'R') resetAnimation();
   });
 
@@ -188,6 +198,7 @@
     renderFrame(seconds, 0.016);
   };
 
+  ns.audio.onChange(syncSoundButton);
   ns.glScene.initGL(glCanvas);
   ns.fx.initFX();
   resize();
@@ -196,6 +207,7 @@
     renderFrame(animTime, 0.016);
   } else {
     resetAnimation();
+    ns.audio.tryAutoStart();
   }
 
   window.addEventListener('resize', resize);
